@@ -70,70 +70,70 @@ CREATE TABLE medications (
 
 -- Insert data
 
-INSERT INTO users (user_id, name, age, gender, city) VALUES
-(1, 'Alex Chen', 29, 'M', 'Cleveland'),
-(2, 'Priya Iyer', 34, 'F', 'Cleveland'),
-(3, 'Sam Lee', 41, 'M', 'Beachwood'),
-(4, 'Mei Zhang', 27, 'F', 'Cleveland'),
-(5, 'Jordan Smith', 31, 'M', 'Shaker Heights'),
-(6, 'Nina Patel', 36, 'F', 'Cleveland'),
-(7, 'Omar Hassan', 33, 'M', 'Cleveland'),
-(8, 'Lily Wang', 24, 'F', 'Cleveland'),
-(9, 'Ethan Brooks', 45, 'M', 'Solon'),
-(10, 'Grace Kim', 38, 'F', 'Cleveland');
+INSERT INTO users (name, age, gender, city) VALUES
+('Alex Chen', 29, 'M', 'Cleveland'),
+('Priya Iyer', 34, 'F', 'Cleveland'),
+('Sam Lee', 41, 'M', 'Beachwood'),
+('Mei Zhang', 27, 'F', 'Cleveland'),
+('Jordan Smith', 31, 'M', 'Shaker Heights'),
+('Nina Patel', 36, 'F', 'Cleveland'),
+('Omar Hassan', 33, 'M', 'Cleveland'),
+('Lily Wang', 24, 'F', 'Cleveland'),
+('Ethan Brooks', 45, 'M', 'Solon'),
+('Grace Kim', 38, 'F', 'Cleveland');
 
-INSERT INTO visits (visit_id, user_id, visit_date, provider) VALUES
-(101, 1, '2026-01-10', 'Dr. Smith'),
-(102, 2, '2026-01-12', 'Dr. Patel'),
-(103, 3, '2026-01-15', 'Dr. Gomez'),
-(104, 4, '2026-01-18', 'Dr. Smith'),
-(105, 5, '2026-01-20', 'Dr. Patel'),
-(106, 6, '2026-01-22', 'Dr. Ahmed'),
-(107, 7, '2026-01-23', 'Dr. Gomez'),
-(108, 2, '2026-02-02', 'Dr. Patel'),
-(109, 1, '2026-02-05', 'Dr. Smith'),
-(110, 9, '2026-02-08', 'Dr. Ahmed'),
-(111, 10, '2026-02-10', 'Dr. Patel'),
-(112, 8, '2026-02-12', 'Dr. Smith');
+INSERT INTO visits (user_id, visit_date, provider) VALUES
+(1, '2026-01-10', 'Dr. Smith'),
+(2, '2026-01-12', 'Dr. Patel'),
+(3, '2026-01-15', 'Dr. Gomez'),
+(4, '2026-01-18', 'Dr. Smith'),
+(5, '2026-01-20', 'Dr. Patel'),
+(6, '2026-01-22', 'Dr. Ahmed'),
+(7, '2026-01-23', 'Dr. Gomez'),
+(2, '2026-02-02', 'Dr. Patel'),
+(1, '2026-02-05', 'Dr. Smith'),
+(9, '2026-02-08', 'Dr. Ahmed'),
+(10, '2026-02-10', 'Dr. Patel'),
+(8, '2026-02-12', 'Dr. Smith');
 
-INSERT INTO diagnoses (diag_id, visit_id, code, description) VALUES
-(1001, 101, 'R53', 'Fatigue'),
-(1002, 101, 'R51', 'Headache'),
-(1003, 102, 'I10', 'Hypertension'),
-(1004, 103, 'E11', 'Type 2 diabetes'),
-(1005, 104, 'J06', 'Common cold'),
-(1006, 105, 'E66', 'Obesity'),
-(1007, 106, 'G47', 'Sleep disorder'),
-(1008, 107, 'R07', 'Chest pain'),
-(1009, 108, 'I10', 'Hypertension'),
-(1010, 110, 'I10', 'Hypertension'),
-(1011, 111, 'R53', 'Fatigue'),
-(1012, 112, 'F41', 'Anxiety');
+INSERT INTO diagnoses (visit_id, code, description) VALUES
+(101, 'R53', 'Fatigue'),
+(101, 'R51', 'Headache'),
+(102, 'I10', 'Hypertension'),
+(103, 'E11', 'Type 2 diabetes'),
+(104, 'J06', 'Common cold'),
+(105, 'E66', 'Obesity'),
+(106, 'G47', 'Sleep disorder'),
+(107, 'R07', 'Chest pain'),
+(108, 'I10', 'Hypertension'),
+(110, 'I10', 'Hypertension'),
+(111, 'R53', 'Fatigue'),
+(112, 'F41', 'Anxiety');
 
-INSERT INTO lab_results (lab_id, user_id, test_name, value, unit, test_date) VALUES
-(3001, 2, 'BloodPressureSys', 145.0, 'mmHg', '2026-01-12'),
-(3002, 2, 'BloodPressureDia', 92.0, 'mmHg', '2026-01-12'),
-(3003, 3, 'Glucose', 180.0, 'mg/dL', '2026-01-15'),
-(3004, 1, 'Glucose', 98.0, 'mg/dL', '2026-01-10'),
-(3005, 6, 'SleepHours', 4.5, 'hours', '2026-01-22'),
-(3006, 7, 'Troponin', 0.01, 'ng/mL', '2026-01-23'),
-(3007, 9, 'BloodPressureSys', 155.0, 'mmHg', '2026-02-08'),
-(3008, 9, 'BloodPressureDia', 95.0, 'mmHg', '2026-02-08'),
-(3009, 5, 'BMI', 33.2, 'kg/m^2', '2026-01-20'),
-(3010, 10, 'Glucose', 110.0, 'mg/dL', '2026-02-10'),
-(3011, 8, 'SleepHours', 5.5, 'hours', '2026-02-12'),
-(3012, 4, 'Temperature', 100.4, 'F', '2026-01-18'),
-(3013, 7, 'HeartRate', 96.0, 'bpm', '2026-01-23');
+INSERT INTO lab_results (user_id, test_name, value, unit, test_date) VALUES
+(2, 'BloodPressureSys', 145.0, 'mmHg', '2026-01-12'),
+(2, 'BloodPressureDia', 92.0, 'mmHg', '2026-01-12'),
+(3, 'Glucose', 180.0, 'mg/dL', '2026-01-15'),
+(1, 'Glucose', 98.0, 'mg/dL', '2026-01-10'),
+(6, 'SleepHours', 4.5, 'hours', '2026-01-22'),
+(7, 'Troponin', 0.01, 'ng/mL', '2026-01-23'),
+(9, 'BloodPressureSys', 155.0, 'mmHg', '2026-02-08'),
+(9, 'BloodPressureDia', 95.0, 'mmHg', '2026-02-08'),
+(5, 'BMI', 33.2, 'kg/m^2', '2026-01-20'),
+(10, 'Glucose', 110.0, 'mg/dL', '2026-02-10'),
+(8, 'SleepHours', 5.5, 'hours', '2026-02-12'),
+(4, 'Temperature', 100.4, 'F', '2026-01-18'),
+(7, 'HeartRate', 96.0, 'bpm', '2026-01-23');
 
-INSERT INTO medications (med_id, user_id, drug_name, dose_mg, start_date) VALUES
-(2001, 2, 'Lisinopril', '10', '2026-01-12'),
-(2002, 3, 'Metformin', '500', '2026-01-15'),
-(2003, 1, 'Ibuprofen', '200', '2026-01-10'),
-(2004, 6, 'Melatonin', '3', '2026-01-22'),
-(2005, 7, 'Omeprazole', '20', '2026-01-23'),
-(2006, 9, 'Lisinopril', '5', '2026-02-08'),
-(2007, 10, 'Ibuprofen', '200', '2026-02-10'),
-(2008, 5, 'Orlistat', '120', '2026-01-20'),
-(2009, 8, 'Sertraline', '50', '2026-02-12'),
-(2010, 4, 'Acetaminophen', '500', '2026-01-18');
+INSERT INTO medications (user_id, drug_name, dose_mg, start_date) VALUES
+(2, 'Lisinopril', '10', '2026-01-12'),
+(3, 'Metformin', '500', '2026-01-15'),
+(1, 'Ibuprofen', '200', '2026-01-10'),
+(6, 'Melatonin', '3', '2026-01-22'),
+(7, 'Omeprazole', '20', '2026-01-23'),
+(9, 'Lisinopril', '5', '2026-02-08'),
+(10, 'Ibuprofen', '200', '2026-02-10'),
+(5, 'Orlistat', '120', '2026-01-20'),
+(8, 'Sertraline', '50', '2026-02-12'),
+(4, 'Acetaminophen', '500', '2026-01-18');
 
