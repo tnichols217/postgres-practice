@@ -33,6 +33,9 @@
             $img | ${pkgs.podman}/bin/podman load
           done
         '';
+        shel = pkgs.writeShellScriptBin "pg" ''
+          psql --host=localhost --port=54321 --username=postgres --password
+        '';
       in {
         devShells = rec {
           postgres = pkgs.mkShell {
@@ -41,6 +44,7 @@
               script
               loader
               postgresql
+              shel
             ];
           };
           default = postgres;
